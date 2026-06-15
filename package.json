@@ -26,9 +26,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup src/index.ts src/react.ts src/vanilla.ts --format cjs,esm --dts --minify --clean",
+    "build": "node init && tsup src/index.ts src/react.ts src/vanilla.ts --format cjs,esm --dts --minify --clean",
     "test": "vitest run",
-    "dev": "tsup src/index.ts --format cjs,esm --watch --dts",
+    "dev": "node init && tsup src/index.ts --format cjs,esm --watch --dts",
     "lint": "tsc"
   },
   "keywords": [
@@ -44,12 +44,13 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "@types/node": "^20.11.16",
+    "@types/react": "^18.2.0",
+    "node-fetch": "^3.3.2",
+    "react": "^18.2.0",
     "tsup": "^8.0.2",
     "typescript": "^5.3.3",
-    "vitest": "^1.2.2",
-    "@types/node": "^20.11.16",
-    "react": "^18.2.0",
-    "@types/react": "^18.2.0"
+    "vitest": "^1.2.2"
   },
   "peerDependencies": {
     "zod": ">=3.0.0",
